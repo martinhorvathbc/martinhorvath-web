@@ -81,6 +81,14 @@
   /* Zverejnená verzia: len fotka a ikony (Martin 26. 11. 2026 16.56) – vypnúť odstránením triedy bez-osi z <body> */
   .bez-osi .titulok, .bez-osi .os, .bez-osi .stav { display: none; }
 
+  /* Copy pod fotkou: na osi hlavy a ikon (stred), malé písmo, tlmená sivobiela (Martin 26. 11. 2026 19.54) */
+  .copy { text-align: center; width: 100%; margin-bottom: 8px; }
+  .copy p { font-weight: 300; text-wrap: balance; }
+  .copy p { white-space: nowrap; }
+  .copy .c1 { font-size: 13px; letter-spacing: .22em; padding-left: .22em; line-height: 1.6; color: #b3b1ab; }
+  .copy .c2 { font-size: 10.5px; letter-spacing: .14em; padding-left: .14em; line-height: 1.6; margin-top: 7px; color: #8c8a85; }
+  .copy .c3 { font-size: 10.5px; letter-spacing: .12em; padding-left: .12em; line-height: 1.6; margin-top: 12px; color: #858380; }
+
   /* Stav pod osou (na mobile namiesto dátumov pod každým bodom) */
   .stav { font-size: 10px; letter-spacing: .14em; font-weight: 300; color: rgba(var(--svetlo), .55); margin-top: 4px; min-height: 12px; }
   .stav .m { display: none; }
@@ -117,7 +125,8 @@
   }
 </style>
 </head>
-<!-- PREPÍNAČ: zverejnená verzia má na <body> triedu "bez-osi" (titulok, časová os, svietiaca 7 a stav sú skryté, ostáva fotka a tri ikony).
+<!-- 26. 11. 2026 19.54: pod fotkou je viditeľný copy (blok .copy, mimo prepínača); časová os, horný titulok a svietiaca 7 ostávajú za prepínačom.
+     PREPÍNAČ: zverejnená verzia má na <body> triedu "bez-osi" (titulok, časová os, svietiaca 7 a stav sú skryté, ostáva fotka, copy a tri ikony).
      Na 7. 12. 2026 stačí triedu "bez-osi" z <body> odstrániť a v <title> vrátiť názov projektu, ak ho Martin chce. Kód osi je celý na mieste. -->
 <body class="bez-osi">
 
@@ -133,6 +142,12 @@
   <div class="spodok">
     <div class="os" id="os" role="img" aria-label="Časová os: 7. 12. 2026, 7. 1., 7. 2., 7. 3., 7. 4., 7. 5., 7. 6. a finále 7. 7. 2027"></div>
     <div class="stav" id="stav" aria-live="off"></div>
+
+    <div class="copy">
+      <p class="c1">7&nbsp;mesiacov</p>
+      <p class="c2">osobný recitál v&nbsp;siedmich častiach</p>
+      <p class="c3">7.&nbsp;12.&nbsp;2026&nbsp;–&nbsp;7.&nbsp;7.&nbsp;2027</p>
+    </div>
 
     <nav class="ikony" aria-label="Odkazy">
       <!-- WEB: brandconsulting.sk (Martin 26. 11. 16.49 „web je super“; 16.53 „kto som a kým som bol je WEB“) -->
