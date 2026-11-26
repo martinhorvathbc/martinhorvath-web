@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<title>Martin Horváth</title>
+<style>
+  :root {
+    --svetlo: 255, 255, 255;
+    --ikona: .4;
+    --ikona-hover: .85;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; }
+  body {
+    overflow: hidden;
+    color: rgba(var(--svetlo), .6);
+    font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Fotka cez celú obrazovku */
+  .foto { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; display: block; }
+  .foto img {
+    width: 100%; height: 100%; display: block;
+    object-fit: cover;
+    object-position: 46.5% 40%;   /* tvár ostáva v zábere */
+    opacity: 0; transition: opacity 2.2s ease;
+  }
+  .foto img.ready { opacity: 1; }
+  .clona { /* jemné stmavenie spodku, aby ostal text čitateľný */
+    position: fixed; inset: 0; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(0,0,0,.35) 0, rgba(0,0,0,0) 16%, rgba(0,0,0,0) 52%, rgba(0,0,0,.78) 84%, rgba(0,0,0,.92) 100%);
+  }
+
+  /* Vrstva nad fotkou */
+  .vrstva {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+    padding: max(28px, env(safe-area-inset-top)) 24px max(26px, env(safe-area-inset-bottom));
+  }
+  .titulok {
+    font-size: 11px; letter-spacing: .5em; text-transform: lowercase; font-weight: 300;
+    padding-left: .5em; color: rgba(var(--svetlo), .38);
+  }
+  .spodok { margin-top: auto; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+
+  /* Časová os */
+  .os { position: relative; width: min(640px, 100%); height: 44px; }
+  .os::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 1px;
+    background: rgba(var(--svetlo), .22);
+  }
+  .bod { position: absolute; top: 0; width: 28px; height: 28px; margin-left: -14px; display: block; }
+  .bod i {
+    position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%; border: 1px solid rgba(var(--svetlo), .4); background: #000;
+  }
+  .bod.bol i { background: rgba(var(--svetlo), .5); border-color: rgba(var(--svetlo), .5); }
+  .bod.fin i { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+  .bod b { display: none; }
+  .bod .den {
+    position: absolute; left: 50%; top: 26px; transform: translateX(-50%);
+    font-size: 9.5px; letter-spacing: .08em; white-space: nowrap; font-weight: 300;
+    color: rgba(var(--svetlo), .32);
+  }
+  .bod.je .den { color: rgba(var(--svetlo), .75); }
+
+  /* Svieti jedno sedmičkové čosi */
+  .bod.je i { display: none; }
+  .bod.je b {
+    display: block; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%);
+    font: 300 30px/1 Georgia, "Times New Roman", serif; color: #fff;
+    text-shadow: 0 0 6px rgba(255,255,255,.9), 0 0 16px rgba(255,255,255,.55), 0 0 34px rgba(255,255,255,.35);
+    opacity: 0; transition: opacity 2.4s ease .6s;
+  }
+  .bod.je.zapnute b { opacity: 1; }
+
+  /* Zverejnená verzia: len fotka a ikony (Martin 26. 11. 2026 16.56) – vypnúť odstránením triedy bez-osi z <body> */
+  .bez-osi .titulok, .bez-osi .os, .bez-osi .stav { display: none; }
+
+  /* Stav pod osou (na mobile namiesto dátumov pod každým bodom) */
+  .stav { font-size: 10px; letter-spacing: .14em; font-weight: 300; color: rgba(var(--svetlo), .55); margin-top: 4px; min-height: 12px; }
+  .stav .m { display: none; }
+
+  /* Tri ikony */
+  .ikony { display: flex; gap: 14px; }
+  .ikony a {
+    display: grid; place-items: center; width: 44px; height: 44px;
+    color: #fff; opacity: var(--ikona); transition: opacity .35s ease;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+  }
+  .ikony a:hover, .ikony a:focus-visible { opacity: var(--ikona-hover); outline: none; }
+  /* slovo nad ikonou: len pri myši a fokuse klávesnice, na dotyku nič */
+  .ikony a { position: relative; }
+  @media (hover: hover) {
+    .ikony a::before {
+      content: attr(data-slovo); position: absolute; left: 50%; bottom: 100%; transform: translate(-50%, 2px);
+      font-size: 10px; letter-spacing: .3em; text-transform: lowercase; font-weight: 300; white-space: nowrap;
+      padding-left: .3em; color: rgba(var(--svetlo), .6); opacity: 0; pointer-events: none;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .ikony a:hover::before, .ikony a:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
+  }
+  .ikony svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+
+  @media (max-width: 640px) {
+    .titulok { font-size: 10px; }
+    .bod .den { display: none; }
+    .stav .m { display: inline; }
+    .spodok { gap: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .foto img, .bod.je b { transition: none; }
+  }
+</style>
+</head>
+<!-- PREPÍNAČ: zverejnená verzia má na <body> triedu "bez-osi" (titulok, časová os, svietiaca 7 a stav sú skryté, ostáva fotka a tri ikony).
+     Na 7. 12. 2026 stačí triedu "bez-osi" z <body> odstrániť a v <title> vrátiť názov projektu, ak ho Martin chce. Kód osi je celý na mieste. -->
+<body class="bez-osi">
+
+<picture class="foto">
+  <source media="(max-aspect-ratio: 4/5)" srcset="img/martin-mobil-1100.jpg">
+  <img id="foto" src="img/martin-2400.jpg" width="2400" height="1347" alt="Martin Horváth, čiernobiely portrét" fetchpriority="high" decoding="async">
+</picture>
+<div class="clona"></div>
+
+<main class="vrstva">
+  <div class="titulok">7 mesiacov</div>
+
+  <div class="spodok">
+    <div class="os" id="os" role="img" aria-label="Časová os: 7. 12. 2026, 7. 1., 7. 2., 7. 3., 7. 4., 7. 5., 7. 6. a finále 7. 7. 2027"></div>
+    <div class="stav" id="stav" aria-live="off"></div>
+
+    <nav class="ikony" aria-label="Odkazy">
+      <!-- WEB: brandconsulting.sk (Martin 26. 11. 16.49 „web je super“; 16.53 „kto som a kým som bol je WEB“) -->
+      <a href="https://www.brandconsulting.sk/" target="_blank" rel="noopener noreferrer" aria-label="Web – kto som a kým som bol" data-slovo="kto som a kým som bol">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
+      </a>
+      <!-- EMAIL: adresa z podpisu e-mailov (Martin 26. 11. 16.49: žiadna osobná adresa) -->
+      <a href="mailto:martin@brandconsulting.sk" aria-label="E-mail – napíš mi" data-slovo="napíš mi">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+      </a>
+      <!-- LINKEDIN: profil z podpisu e-mailov (26. 11. 2026; Martin 16.53 „čo robím je LinkedIn“) -->
+      <a href="https://www.linkedin.com/in/martinhorvathbc/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn – čo robím" data-slovo="čo robím">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V16"/><path d="M8 7.6v.1"/><path d="M12 16v-5.5"/><path d="M12 12.8c0-1.4.9-2.3 2.2-2.3 1.4 0 2.1.9 2.1 2.4V16"/></svg>
+      </a>
+    </nav>
+  </div>
+</main>
+
+<script>
+(function () {
+  // 7 kapitol + finále; mesiac je 0-based (11 = december)
+  var DATUMY = [[2026,11,7],[2027,0,7],[2027,1,7],[2027,2,7],[2027,3,7],[2027,4,7],[2027,5,7],[2027,6,7]];
+  var DEN = ["7. 12.","7. 1.","7. 2.","7. 3.","7. 4.","7. 5.","7. 6.","7. 7. 2027"];
+
+  // dnes; na náhľad možno pridať ?datum=2027-03-15
+  var dnes = new Date();
+  var q = /[?&]datum=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);
+  if (q) dnes = new Date(+q[1], +q[2] - 1, +q[3]);
+  var t = new Date(dnes.getFullYear(), dnes.getMonth(), dnes.getDate()).getTime();
+
+  var akt = 0;                                   // pred 7. 12. 2026 svieti prvý bod = „čoskoro“
+  for (var i = 0; i < DATUMY.length; i++) {
+    if (t >= new Date(DATUMY[i][0], DATUMY[i][1], DATUMY[i][2]).getTime()) akt = i;
+  }
+  var cakame = t < new Date(2026, 11, 7).getTime();
+
+  var os = document.getElementById("os");
+  var html = "";
+  for (var k = 0; k < DATUMY.length; k++) {
+    var cls = "bod" + (k < akt ? " bol" : "") + (k === akt ? " je" : "") + (k === DATUMY.length - 1 ? " fin" : "");
+    html += '<span class="' + cls + '" style="left:' + (k * 100 / (DATUMY.length - 1)) + '%">' +
+            '<i></i><b aria-hidden="true">7</b><span class="den">' + DEN[k] + '</span></span>';
+  }
+  os.innerHTML = html;
+
+  var stav = cakame ? "čoskoro" : (akt === DATUMY.length - 1 ? "finále" : "kapitola " + (akt + 1));
+  var datum = akt === 0 ? "7. 12. 2026" : DEN[akt];
+  document.getElementById("stav").innerHTML = '<span class="m">' + datum + ' &nbsp;·&nbsp; </span>' + stav;
+
+  // tiché zapnutie svetla a fotky
+  var foto = document.getElementById("foto");
+  function ukaz() { foto.classList.add("ready"); document.querySelector(".bod.je").classList.add("zapnute"); }
+  if (foto.complete) ukaz(); else { foto.addEventListener("load", ukaz); foto.addEventListener("error", ukaz); }
+})();
+</script>
+</body>
+</html>
