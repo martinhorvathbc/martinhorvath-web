@@ -127,7 +127,7 @@
 </head>
 <!-- 26. 11. 2026 19.54: pod fotkou je viditeľný copy (blok .copy, mimo prepínača); časová os, horný titulok a svietiaca 7 ostávajú za prepínačom.
      PREPÍNAČ: zverejnená verzia má na <body> triedu "bez-osi" (titulok, časová os, svietiaca 7 a stav sú skryté, ostáva fotka, copy a tri ikony).
-     Na 7. 12. 2026 stačí triedu "bez-osi" z <body> odstrániť a v <title> vrátiť názov projektu, ak ho Martin chce. Kód osi je celý na mieste. -->
+     Na 7. 1. 2027 (prvá nahrávka) stačí triedu "bez-osi" z <body> odstrániť a v <title> vrátiť názov projektu, ak ho Martin chce. Kód osi je celý na mieste. -->
 <body class="bez-osi">
 
 <picture class="foto">
@@ -140,7 +140,7 @@
   <div class="titulok">7 mesiacov</div>
 
   <div class="spodok">
-    <div class="os" id="os" role="img" aria-label="Časová os: 7. 12. 2026, 7. 1., 7. 2., 7. 3., 7. 4., 7. 5., 7. 6. a finále 7. 7. 2027"></div>
+    <div class="os" id="os" role="img" aria-label="Časová os: sedem nahrávok, 7. 1., 7. 2., 7. 3., 7. 4., 7. 5., 7. 6. a siedma 7. 7. 2027"></div>
     <div class="stav" id="stav" aria-live="off"></div>
 
     <div class="copy">
@@ -168,9 +168,9 @@
 
 <script>
 (function () {
-  // 7 kapitol + finále; mesiac je 0-based (11 = december)
-  var DATUMY = [[2026,11,7],[2027,0,7],[2027,1,7],[2027,2,7],[2027,3,7],[2027,4,7],[2027,5,7],[2027,6,7]];
-  var DEN = ["7. 12.","7. 1.","7. 2.","7. 3.","7. 4.","7. 5.","7. 6.","7. 7. 2027"];
+  // 7 nahrávok (7. 1. – 7. 7. 2027, siedma = Madách); 7. 12. 2026 je len adventné prianie bez nahrávky; mesiac je 0-based (0 = január)
+  var DATUMY = [[2027,0,7],[2027,1,7],[2027,2,7],[2027,3,7],[2027,4,7],[2027,5,7],[2027,6,7]];
+  var DEN = ["7. 1.","7. 2.","7. 3.","7. 4.","7. 5.","7. 6.","7. 7. 2027"];
 
   // dnes; na náhľad možno pridať ?datum=2027-03-15
   var dnes = new Date();
@@ -178,11 +178,11 @@
   if (q) dnes = new Date(+q[1], +q[2] - 1, +q[3]);
   var t = new Date(dnes.getFullYear(), dnes.getMonth(), dnes.getDate()).getTime();
 
-  var akt = 0;                                   // pred 7. 12. 2026 svieti prvý bod = „čoskoro“
+  var akt = 0;                                   // pred 7. 1. 2027 svieti prvý bod = „čoskoro“
   for (var i = 0; i < DATUMY.length; i++) {
     if (t >= new Date(DATUMY[i][0], DATUMY[i][1], DATUMY[i][2]).getTime()) akt = i;
   }
-  var cakame = t < new Date(2026, 11, 7).getTime();
+  var cakame = t < new Date(2027, 0, 7).getTime();
 
   var os = document.getElementById("os");
   var html = "";
@@ -193,8 +193,8 @@
   }
   os.innerHTML = html;
 
-  var stav = cakame ? "čoskoro" : (akt === DATUMY.length - 1 ? "finále" : "kapitola " + (akt + 1));
-  var datum = akt === 0 ? "7. 12. 2026" : DEN[akt];
+  var stav = cakame ? "čoskoro" : (akt === DATUMY.length - 1 ? "siedma nahrávka" : "nahrávka " + (akt + 1));
+  var datum = akt === 0 ? "7. 1. 2027" : DEN[akt];
   document.getElementById("stav").innerHTML = '<span class="m">' + datum + ' &nbsp;·&nbsp; </span>' + stav;
 
   // tiché zapnutie svetla a fotky
