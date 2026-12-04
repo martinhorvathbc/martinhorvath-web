@@ -6,17 +6,59 @@
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <title>Martin Horváth</title>
+<meta name="description" content="Martin Horváth – médiá, produkcia, consulting. Konateľ Brand Consulting s. r. o., hlas Fantóma opery na Zámku. Rezervujte si 30 minút cez Zoom.">
+<link rel="canonical" href="https://www.martinhorvath.sk/">
+
+<!-- Náhľad pri zdieľaní: portrét 1200 × 630 -->
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="sk_SK">
+<meta property="og:site_name" content="Martin Horváth">
+<meta property="og:url" content="https://www.martinhorvath.sk/">
+<meta property="og:title" content="Martin Horváth">
+<meta property="og:description" content="Médiá · Produkcia · Consulting. Rezervovať termín · Book a call · 30 min.">
+<meta property="og:image" content="https://www.martinhorvath.sk/img/og-martin-horvath-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Martin Horváth, čiernobiely portrét">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Martin Horváth">
+<meta name="twitter:description" content="Médiá · Produkcia · Consulting">
+<meta name="twitter:image" content="https://www.martinhorvath.sk/img/og-martin-horvath-1200x630.jpg">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Martin Horváth",
+  "honorificPrefix": "Mgr.",
+  "url": "https://www.martinhorvath.sk/",
+  "image": "https://www.martinhorvath.sk/img/og-martin-horvath-1200x630.jpg",
+  "description": "Médiá · Produkcia · Consulting",
+  "jobTitle": "konateľ",
+  "email": "mailto:martin@brandconsulting.sk",
+  "worksFor": { "@type": "Organization", "name": "Brand Consulting s. r. o.", "url": "https://www.brandconsulting.sk/" },
+  "memberOf": { "@type": "Organization", "name": "Brand Slovensko 30", "url": "https://www.brandslovensko30.sk/" },
+  "sameAs": [ "https://www.linkedin.com/in/martinhorvathbc/" ],
+  "subjectOf": [
+    { "@type": "CreativeWork", "name": "Fantóm opery na Zámku", "url": "https://www.fantomopery.sk/" },
+    { "@type": "CreativeWork", "name": "Hlas harfy Michala Matejčíka", "url": "https://hlasharfy.sk/" },
+    { "@type": "CreativeWork", "name": "LEROUX100 – storočnica Gastona Lerouxa", "url": "https://leroux100.com/" },
+    { "@type": "CreativeWork", "name": "Orwell 1984", "url": "https://orwell1984.sk/" }
+  ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400&display=swap" rel="stylesheet">
 <style>
-  /* Totálny minimalizmus (Martin 2. 12. 2026 21.01): fotka, rezervácia cez Zoom, tri ikony, domény. Bez prechodov, tieňov, gradientov a vysvetľujúcich textov. */
-  :root {
-    --svetlo: 255, 255, 255;
-    --gold: #CFA968;      /* tlačidlo ako na brandconsulting.sk (Prvý krok) */
-    --gold-hover: #ECE4D4;
-    --gold-text: #0B1218;
-  }
+  /* Totálny minimalizmus (Martin 2. 12. 2026 21.01): fotka, rezervácia cez Zoom, tri ikony, domény.
+     4. 12. 2026: meno a piliere hore, dvojjazyčná rezervácia, šiesta doména hlasharfy.sk, popis domény len pri prejdení myšou alebo pri fokuse. */
+  :root { --svetlo: 236, 228, 212; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #000; }
   body {
@@ -33,14 +75,30 @@
     object-position: 50% 40%;   /* os hlavy je v JPG presne v strede šírky (orez 26. 11. 2026), tvár = stred okna = os ikon */
   }
 
+  /* Meno a jeden tichý riadok pilierov – hore nad hlavou, v štýle domén */
+  .hlavicka {
+    position: fixed; top: 0; left: 0; right: 0;
+    padding: max(30px, env(safe-area-inset-top)) 16px 0;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+    text-align: center; pointer-events: none;
+  }
+  .hlavicka h1 {
+    font: 400 12px/1.2 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .32em; text-transform: uppercase;
+    color: rgba(var(--svetlo), .86); margin-right: -.32em;
+  }
+  .piliere {
+    font: 300 10.5px/1.4 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .14em;
+    color: rgba(var(--svetlo), .6); margin-right: -.14em;
+  }
+
   .vrstva {
     position: fixed; inset: 0;
     display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-    padding: max(28px, env(safe-area-inset-top)) 16px max(26px, env(safe-area-inset-bottom));
+    padding: max(28px, env(safe-area-inset-top)) 16px max(10px, env(safe-area-inset-bottom));
   }
   .spodok { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 26px; }
 
-  /* Rezervácia cez Zoom – 21.07 zlaté tlačidlo preč, 21.09 „ale samozrejme, ze to rezervovanie terminu tam ma byt“: biele logo + jemný textový odkaz, celé jedno klikateľné miesto; oficiálne logo zo zoom.com/en/about/media-kit (logo-zoom-white@2x.png), tvar ani farba nemenené, ochranná zóna = výška „Z“ */
+  /* Rezervácia cez Zoom – biele logo + jemný dvojjazyčný textový odkaz, celé jedno klikateľné miesto; oficiálne logo zo zoom.com/en/about/media-kit (logo-zoom-white@2x.png), tvar ani farba nemenené */
   .zoom {
     display: flex; flex-direction: column; align-items: center; gap: 16px;
     padding: 12px 18px; text-decoration: none; transition: opacity .2s ease; -webkit-tap-highlight-color: transparent;
@@ -49,8 +107,8 @@
   .zoom-logo { display: block; width: 72px; height: auto; }
   .zoom-text {
     font: 400 11.5px/1 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .14em;
-    color: rgba(236, 228, 212, .82); white-space: nowrap;
-    padding-bottom: 6px; border-bottom: 1px solid rgba(236, 228, 212, .38);
+    color: rgba(var(--svetlo), .82); white-space: nowrap;
+    padding-bottom: 6px; border-bottom: 1px solid rgba(var(--svetlo), .38);
   }
 
   /* Tri ikony */
@@ -62,29 +120,52 @@
   .ikony a:hover, .ikony a:focus-visible { opacity: .85; outline: none; }
   .ikony svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Domény vedľa seba, malým písmom (Martin 2. 12. 2026 21.00 – 21.01) */
-  /* 21.08 „len to musi graficky vyzerat inak“: jemný typografický podpis – Archivo 300, riedke písmo, vzduch namiesto bodiek, teplá svetlá sivá */
+  /* Domény vedľa seba, malým písmom, bez viditeľných popisov („akoby moje identity, kde sa motam“, Martin 2. 12. 2026).
+     Popis je v texte odkazu (čítajú ho vyhľadávače aj čítačky), zobrazí sa len pri myši alebo pri fokuse klávesnicou, v riadku pod doménami. */
   .domeny {
+    position: relative;
     max-width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 2.6em;
     font: 300 10.5px/1.6 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em;
-    margin-top: -6px;
+    margin-top: -6px; padding-bottom: 22px;
   }
-  .domeny a { color: rgba(236, 228, 212, .38); text-decoration: none; white-space: nowrap; transition: color .2s ease; }
-  .domeny a:hover, .domeny a:focus-visible { color: rgba(236, 228, 212, .8); outline: none; }
+  .domeny a { color: rgba(var(--svetlo), .55); text-decoration: none; white-space: nowrap; transition: color .2s ease; -webkit-tap-highlight-color: transparent; }
+  .domeny a:focus-visible { color: rgba(var(--svetlo), .9); outline: none; }
+  .domeny .popis {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    font-size: 10px; line-height: 16px; letter-spacing: .1em; text-align: center; white-space: nowrap;
+    color: rgba(var(--svetlo), .7);
+    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  }
+  .domeny a:focus-visible .popis { opacity: 1; }
+  /* len skutočná myš: na dotykovom displeji prvé ťuknutie hneď otvorí doménu, nič sa nevysúva */
+  @media (hover: hover) and (pointer: fine) {
+    .domeny a:hover { color: rgba(var(--svetlo), .9); }
+    .domeny a:hover .popis { opacity: 1; }
+  }
   .domeny .zlom { display: none; }
 
+  @media (max-width: 900px) {
+    /* 3 + 3 */
+    .domeny .zlom { display: block; flex-basis: 100%; height: 0; margin-top: -6px; }
+  }
   @media (max-width: 640px) {
     .spodok { gap: 20px; }
-    /* mobil: 3 + 2, bez oddeľovačov */
     .domeny { gap: 4px 1.5em; letter-spacing: .08em; font-size: 10px; }
-    .domeny .zlom { display: block; flex-basis: 100%; height: 0; margin-top: -4px; }
+    .domeny .zlom { margin-top: -4px; }
+    .zoom-text { letter-spacing: .08em; font-size: 11px; }
+  }
+  /* telefón na šírku: meno a piliere do ľavého horného rohu, aby neležali na hlave */
+  @media (max-height: 480px) and (orientation: landscape) {
+    .hlavicka { right: auto; align-items: flex-start; text-align: left; gap: 7px; padding: max(18px, env(safe-area-inset-top)) 0 0 max(22px, env(safe-area-inset-left)); }
   }
   @media (max-width: 360px) {
     .domeny { gap: 4px 1em; letter-spacing: .05em; font-size: 9.5px; }
+    .zoom-text { letter-spacing: .05em; font-size: 10.5px; }
+    .piliere { letter-spacing: .1em; }
   }
 </style>
 </head>
-<!-- 2. 12. 2026: fotka, rezervácia cez Zoom, tri ikony, domény. -->
+<!-- 4. 12. 2026: meno a piliere, fotka, rezervácia cez Zoom, tri ikony, šesť domén. -->
 <body>
 
 <picture class="foto">
@@ -92,12 +173,17 @@
   <img src="img/martin-2400.jpg?v=2" width="2236" height="1347" alt="Martin Horváth, čiernobiely portrét" fetchpriority="high" decoding="async">
 </picture>
 
+<header class="hlavicka">
+  <h1>Martin Horváth</h1>
+  <p class="piliere">Médiá · Produkcia · Consulting</p>
+</header>
+
 <main class="vrstva">
   <div class="spodok">
 
-    <a class="zoom" href="https://scheduler.zoom.us/brandconsulting/stretnutie" target="_blank" rel="noopener">
+    <a class="zoom" href="https://scheduler.zoom.us/brandconsulting/stretnutie" target="_blank" rel="noopener" aria-label="Rezervovať termín cez Zoom, 30 minút · Book a call, 30 min">
       <img class="zoom-logo" src="img/zoom-logo-white-2x.png" width="188" height="43" alt="Zoom">
-      <span class="zoom-text">Rezervovať termín · 30 min</span>
+      <span class="zoom-text">Rezervovať termín · <span lang="en">Book a call</span> · 30 min</span>
     </a>
 
     <nav class="ikony" aria-label="Odkazy">
@@ -116,12 +202,13 @@
     </nav>
 
     <nav class="domeny" aria-label="Domény">
-      <a href="https://www.brandconsulting.sk/" target="_blank" rel="noopener noreferrer">brandconsulting.sk</a>
-      <a href="https://www.brandslovensko30.sk/" target="_blank" rel="noopener noreferrer">brandslovensko30.sk</a>
-      <a href="https://www.fantomopery.sk/" target="_blank" rel="noopener noreferrer">fantomopery.sk</a>
+      <a href="https://www.brandconsulting.sk/" target="_blank" rel="noopener noreferrer">brandconsulting.sk<span class="popis"> Consulting · Brand Consulting s. r. o.</span></a>
+      <a href="https://www.brandslovensko30.sk/" target="_blank" rel="noopener noreferrer">brandslovensko30.sk<span class="popis"> Consulting · Brand Slovensko 30, reputácia krajiny</span></a>
+      <a href="https://www.fantomopery.sk/" target="_blank" rel="noopener noreferrer">fantomopery.sk<span class="popis"> Produkcia · Fantóm opery na Zámku</span></a>
       <span class="zlom" aria-hidden="true"></span>
-      <a href="https://leroux100.com/" target="_blank" rel="noopener noreferrer">leroux100.com</a>
-      <a href="https://orwell1984.sk/" target="_blank" rel="noopener noreferrer">orwell1984.sk</a>
+      <a href="https://hlasharfy.sk/" target="_blank" rel="noopener noreferrer">hlasharfy.sk<span class="popis"> Produkcia · Hlas harfy Michala Matejčíka</span></a>
+      <a href="https://leroux100.com/" target="_blank" rel="noopener noreferrer">leroux100.com<span class="popis"> Produkcia · storočnica Gastona Lerouxa</span></a>
+      <a href="https://orwell1984.sk/" target="_blank" rel="noopener noreferrer">orwell1984.sk<span class="popis"> Produkcia · Orwell 1984, nový imerzívny projekt</span></a>
     </nav>
 
   </div>
