@@ -7,23 +7,23 @@
 <meta name="color-scheme" content="dark">
 <title>Martin Horváth</title>
 <meta name="description" content="Martin Horváth – médiá, produkcia, consulting. Konateľ Brand Consulting s. r. o., hlas Fantóma opery na Zámku. Rezervujte si 30 minút cez Zoom.">
-<link rel="canonical" href="https://www.martinhorvath.sk/">
+<link rel="canonical" href="https://martinhorvath.sk/">
 
 <!-- Náhľad pri zdieľaní: portrét 1200 × 630 -->
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="sk_SK">
 <meta property="og:site_name" content="Martin Horváth">
-<meta property="og:url" content="https://www.martinhorvath.sk/">
+<meta property="og:url" content="https://martinhorvath.sk/">
 <meta property="og:title" content="Martin Horváth">
 <meta property="og:description" content="Médiá · Produkcia · Consulting. Rezervovať termín · Book a call · 30 min.">
-<meta property="og:image" content="https://www.martinhorvath.sk/img/og-martin-horvath-1200x630.jpg">
+<meta property="og:image" content="https://martinhorvath.sk/img/og-martin-horvath-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Martin Horváth, čiernobiely portrét">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Martin Horváth">
 <meta name="twitter:description" content="Médiá · Produkcia · Consulting">
-<meta name="twitter:image" content="https://www.martinhorvath.sk/img/og-martin-horvath-1200x630.jpg">
+<meta name="twitter:image" content="https://martinhorvath.sk/img/og-martin-horvath-1200x630.jpg">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png">
@@ -35,8 +35,8 @@
   "@type": "Person",
   "name": "Martin Horváth",
   "honorificPrefix": "Mgr.",
-  "url": "https://www.martinhorvath.sk/",
-  "image": "https://www.martinhorvath.sk/img/og-martin-horvath-1200x630.jpg",
+  "url": "https://martinhorvath.sk/",
+  "image": "https://martinhorvath.sk/img/og-martin-horvath-1200x630.jpg",
   "description": "Médiá · Produkcia · Consulting",
   "jobTitle": "konateľ",
   "email": "mailto:martin@brandconsulting.sk",
@@ -52,10 +52,16 @@
 }
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Archivo 300 a 400 z vlastného servera (rovnaké súbory, aké posielal Google Fonts, v25; latin + latin-ext pre diakritiku) */
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 300 400; font-display: swap;
+    src: url("/fonts/archivo-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Archivo"; font-style: normal; font-weight: 300 400; font-display: swap;
+    src: url("/fonts/archivo-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
   /* Totálny minimalizmus (Martin 2. 12. 2026 21.01): fotka, rezervácia cez Zoom, tri ikony, domény.
      4. 12. 2026: meno a piliere hore, dvojjazyčná rezervácia, šiesta doména hlasharfy.sk, popis domény len pri prejdení myšou alebo pri fokuse. */
   :root { --svetlo: 236, 228, 212; }
@@ -115,7 +121,7 @@
   .ikony { display: flex; gap: 14px; }
   .ikony a {
     display: grid; place-items: center; width: 44px; height: 44px;
-    color: #fff; opacity: .4; text-decoration: none; -webkit-tap-highlight-color: transparent;
+    color: #fff; opacity: .55; text-decoration: none; -webkit-tap-highlight-color: transparent;
   }
   .ikony a:hover, .ikony a:focus-visible { opacity: .85; outline: none; }
   .ikony svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
@@ -150,16 +156,29 @@
   }
   @media (max-width: 640px) {
     .spodok { gap: 20px; }
-    .domeny { gap: 4px 1.5em; letter-spacing: .08em; font-size: 10px; }
+    .domeny { gap: 4px 1.5em; letter-spacing: .08em; font-size: 11px; }
     .domeny .zlom { margin-top: -4px; }
     .zoom-text { letter-spacing: .08em; font-size: 11px; }
   }
-  /* telefón na šírku: meno a piliere do ľavého horného rohu, aby neležali na hlave */
+  /* nízke okno (malý telefón): menšie medzery, aby Zoom zišiel z brady */
+  @media (max-height: 600px) {
+    .spodok { gap: 14px; }
+    .domeny { padding-bottom: 18px; }
+  }
+  /* telefón na šírku: meno a piliere do ľavého horného rohu, Zoom, ikony a domény do pravého dolného, aby neležali na tvári */
   @media (max-height: 480px) and (orientation: landscape) {
     .hlavicka { right: auto; align-items: flex-start; text-align: left; gap: 7px; padding: max(18px, env(safe-area-inset-top)) 0 0 max(22px, env(safe-area-inset-left)); }
+    .foto img { object-position: 28% 40%; }
+    .vrstva { align-items: flex-end; padding-right: max(22px, env(safe-area-inset-right)); }
+    .spodok { width: auto; align-items: flex-end; }
+    .domeny { justify-content: flex-end; max-width: max(46vw, 400px); gap: 4px 1.6em; letter-spacing: .08em; }
+  }
+  /* úzky telefón: domény 11 px stále v dvoch riadkoch 3 + 3 */
+  @media (max-width: 400px) {
+    .vrstva { padding-left: 10px; padding-right: 10px; }
+    .domeny { gap: 4px .9em; letter-spacing: .02em; }
   }
   @media (max-width: 360px) {
-    .domeny { gap: 4px 1em; letter-spacing: .05em; font-size: 9.5px; }
     .zoom-text { letter-spacing: .05em; font-size: 10.5px; }
     .piliere { letter-spacing: .1em; }
   }
@@ -187,8 +206,8 @@
     </a>
 
     <nav class="ikony" aria-label="Odkazy">
-      <!-- WEB: brandconsulting.sk -->
-      <a href="https://www.brandconsulting.sk/" target="_blank" rel="noopener noreferrer" aria-label="Web brandconsulting.sk">
+      <!-- KTO SOM: sekcia O mne na brandconsulting.sk -->
+      <a href="https://www.brandconsulting.sk/#about" target="_blank" rel="noopener noreferrer" aria-label="Kto som">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
       </a>
       <!-- EMAIL: adresa z podpisu e-mailov -->
