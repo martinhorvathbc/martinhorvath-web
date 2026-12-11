@@ -102,13 +102,11 @@
     display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
     padding: max(28px, env(safe-area-inset-top)) 16px max(10px, env(safe-area-inset-bottom));
   }
-  .spodok { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  .spodok { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; }
 
-  /* Tri ikony a pri nich tichá rezervácia cez Zoom (Martin 11. 12. 2026 12.28: „Zoom stisis“) – oficiálne biele logo zo zoom.com/en/about/media-kit, tvar ani farba nemenené */
+  /* Štyri ikony rovnakej veľkosti a čiary: Kto som, e-mail, LinkedIn, Zoom (Martin 11. 12. 2026 21.35: „Zoom je ikona ako Linkedin? nech je tam pokojne“;
+     21.32: „Zoom nemoze byt v tom riadku s 30 mins“ → text „30 min“ zmizol, rezervácia 30 min je v title a aria-label) */
   .ikony { display: flex; align-items: center; gap: 14px; }
-  .ikony a.zoom { width: auto; display: flex; gap: 8px; padding: 0 4px; margin-left: 4px; }
-  .zoom-logo { display: block; width: 40px; height: auto; }
-  .zoom-text { font: 400 10.5px/1 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .1em; color: rgb(var(--svetlo)); white-space: nowrap; }
   .ikony a {
     display: grid; place-items: center; width: 44px; height: 44px;
     color: #fff; opacity: .55; text-decoration: none; -webkit-tap-highlight-color: transparent;
@@ -116,69 +114,76 @@
   .ikony a:hover, .ikony a:focus-visible { opacity: .85; outline: none; }
   .ikony svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Témy vedľa seba, malým písmom, každá vedie na svoju doménu (Martin 11. 12. 2026 12.29: „Nie nazvy diel“, „Ale temy“).
-     Názov projektu a doména sú v texte odkazu (čítajú ho vyhľadávače aj čítačky), zobrazia sa len pri myši alebo pri fokuse klávesnicou. */
+  /* Adresa VERZÁLKAMI s www, pod ňou téma ako krátke vysvetlenie (Martin 11. 12. 2026 21.32: „vsetko verzalkami a jasne napisa www. a podto vyzsvetlenie“;
+     12.29: „Nie nazvy diel“, „Ale temy“). Celý blok je odkaz, viditeľný na počítači aj na telefóne, nič sa nevysúva pri myši. */
   .domeny {
-    position: relative;
-    max-width: 100%; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 2.6em;
-    font: 300 11px/1.6 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .12em;
-    margin-top: -6px; padding-bottom: 22px;
+    display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 14px 3.4em;
+    padding-bottom: 20px;
   }
-  .domeny a { color: rgba(var(--svetlo), .55); text-decoration: none; white-space: nowrap; transition: color .2s ease; -webkit-tap-highlight-color: transparent; }
-  .domeny a:focus-visible { color: rgba(var(--svetlo), .9); outline: none; }
-  .domeny .popis {
-    position: absolute; left: 0; right: 0; bottom: 0;
-    font-size: 10px; line-height: 16px; letter-spacing: .1em; text-align: center; white-space: nowrap;
-    color: rgba(var(--svetlo), .7);
-    opacity: 0; pointer-events: none; transition: opacity .2s ease;
+  .domeny a {
+    display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center;
+    text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
-  .domeny a:focus-visible .popis { opacity: 1; }
-  /* len skutočná myš: na dotykovom displeji prvé ťuknutie hneď otvorí doménu, nič sa nevysúva */
-  @media (hover: hover) and (pointer: fine) {
-    .domeny a:hover { color: rgba(var(--svetlo), .9); }
-    .domeny a:hover .popis { opacity: 1; }
+  .domeny .adresa {
+    font: 400 11px/1.3 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(var(--svetlo), .8); margin-right: -.16em; transition: color .2s ease;
   }
-  .domeny .zlom { display: none; }
+  .domeny .tema {
+    font: 300 10px/1.3 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em;
+    color: rgba(var(--svetlo), .5);
+  }
+  .domeny a:hover .adresa, .domeny a:focus-visible .adresa { color: rgba(var(--svetlo), 1); }
+  .domeny a:focus-visible { outline: none; }
 
-  @media (max-width: 900px) {
-    /* 3 + 3 */
-    .domeny .zlom { display: block; flex-basis: 100%; height: 0; margin-top: -6px; }
+  /* široký počítač: všetkých šesť v jednom riadku */
+  @media (min-width: 1440px) {
+    .domeny { grid-template-columns: repeat(6, auto); gap: 14px 2.8em; }
   }
+  /* telefón na výšku: 2 × 3 */
   @media (max-width: 640px) {
-    .spodok { gap: 20px; }
-    .domeny { gap: 4px 1.5em; letter-spacing: .08em; font-size: 11px; }
-    .domeny .zlom { margin-top: -4px; }
+    .spodok { gap: 18px; }
+    .domeny { grid-template-columns: repeat(2, auto); gap: 12px 1.6em; padding-bottom: 16px; }
+    .domeny .adresa { font-size: 10px; letter-spacing: .1em; margin-right: -.1em; }
+  }
+  @media (max-width: 400px) {
+    .vrstva { padding-left: 8px; padding-right: 8px; }
+    .domeny { gap: 11px 1em; }
+    .domeny .adresa { letter-spacing: .06em; margin-right: -.06em; }
+  }
+  @media (max-width: 340px) {
+    .domeny { gap: 10px .7em; }
+    .domeny .adresa { font-size: 9.5px; letter-spacing: .03em; margin-right: -.03em; }
+    .domeny .tema { font-size: 9.5px; letter-spacing: .04em; }
   }
   /* nízke okno (malý telefón): menšie medzery */
   @media (max-height: 600px) {
-    .spodok { gap: 14px; }
-    .domeny { padding-bottom: 18px; }
+    .spodok { gap: 12px; }
+    .domeny { padding-bottom: 10px; }
   }
-  /* telefón na šírku: meno a piliere do ľavého horného rohu, ikony a témy do pravého dolného, aby neležali na tvári */
+  /* telefón na šírku: meno a piliere vľavo hore, ikony a Zoom vľavo dole, adresy v stĺpci vpravo dole – tvár v strede ostáva voľná */
   @media (max-height: 480px) and (orientation: landscape) {
     .hlavicka { right: auto; align-items: flex-start; text-align: left; gap: 7px; padding: max(18px, env(safe-area-inset-top)) 0 0 max(22px, env(safe-area-inset-left)); }
     .foto img { object-position: 28% 40%; }
-    .vrstva { align-items: flex-end; padding-right: max(22px, env(safe-area-inset-right)); }
-    .spodok { width: auto; align-items: flex-end; }
-    .domeny { justify-content: flex-end; max-width: max(46vw, 400px); gap: 4px 1.6em; letter-spacing: .08em; }
+    .vrstva { padding: 0 max(22px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(22px, env(safe-area-inset-left)); }
+    .spodok { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 0; }
+    .ikony { margin-left: -12px; padding-bottom: 2px; }
+    .domeny { grid-template-columns: auto; justify-content: end; gap: 7px; padding-bottom: 4px; }
+    .domeny a { align-items: flex-end; text-align: right; }
+    .domeny .adresa { font-size: 10px; letter-spacing: .1em; margin-right: 0; }
+    .domeny .tema { font-size: 9.5px; }
   }
-  /* nízky telefón na šírku (568 × 320 až 740 × 360): tesnejšie, aby ikony ostali pod bradou */
+  /* nízky telefón na šírku (568 × 320 až 740 × 360): tesnejšie */
   @media (max-height: 380px) and (orientation: landscape) {
-    .spodok { gap: 6px; }
     .ikony a { height: 36px; }
-    .domeny { padding-bottom: 6px; line-height: 1.5; }
-  }
-  /* úzky telefón: témy 11 px stále v dvoch riadkoch 3 + 3 */
-  @media (max-width: 400px) {
-    .vrstva { padding-left: 10px; padding-right: 10px; }
-    .domeny { gap: 4px .9em; letter-spacing: .02em; }
+    .domeny { gap: 5px; }
+    .domeny a { gap: 1px; }
   }
   @media (max-width: 360px) {
     .piliere { letter-spacing: .1em; }
   }
 </style>
 </head>
-<!-- 11. 12. 2026: meno a piliere, fotka, tri ikony a tichá rezervácia cez Zoom, šesť tém. -->
+<!-- 11. 12. 2026 (v3): meno a piliere, fotka, štyri ikony (Kto som, e-mail, LinkedIn, Zoom), šesť adries WWW s témou pod adresou. -->
 <body>
 
 <picture class="foto">
@@ -207,21 +212,19 @@
       <a href="https://www.linkedin.com/in/martinhorvathbc/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 10.5V16"/><path d="M8 7.6v.1"/><path d="M12 16v-5.5"/><path d="M12 12.8c0-1.4.9-2.3 2.2-2.3 1.4 0 2.1.9 2.1 2.4V16"/></svg>
       </a>
-      <!-- ZOOM: rezervácia 30 minút -->
-      <a class="zoom" href="https://scheduler.zoom.us/brandconsulting/stretnutie" target="_blank" rel="noopener" aria-label="Rezervovať termín cez Zoom, 30 minút · Book a call, 30 min" title="Rezervovať termín · Book a call · 30 min">
-        <img class="zoom-logo" src="img/zoom-logo-white-2x.png" width="188" height="43" alt="">
-        <span class="zoom-text" aria-hidden="true">30 min</span>
+      <!-- ZOOM: rezervácia 30 minút, ikona ako LinkedIn -->
+      <a href="https://scheduler.zoom.us/brandconsulting/stretnutie" target="_blank" rel="noopener" aria-label="Rezervovať termín cez Zoom, 30 minút · Book a call, 30 min" title="Zoom · Rezervovať termín · Book a call · 30 min">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><rect x="6.5" y="9" width="7.5" height="6" rx="1.3"/><path d="M14 11.2l3.5-2.2v6l-3.5-2.2"/></svg>
       </a>
     </nav>
 
-    <nav class="domeny" aria-label="Témy">
-      <a href="https://www.fantomopery.sk/" target="_blank" rel="noopener noreferrer">imerzívne divadlo<span class="popis"> Fantóm opery na Zámku · fantomopery.sk</span></a>
-      <a href="https://hlasharfy.sk/" target="_blank" rel="noopener noreferrer">slovenská poézia<span class="popis"> Hlas harfy Michala Matejčíka · hlasharfy.sk</span></a>
-      <a href="https://leroux100.com/" target="_blank" rel="noopener noreferrer">Gaston Leroux<span class="popis"> storočnica Gastona Lerouxa · leroux100.com</span></a>
-      <span class="zlom" aria-hidden="true"></span>
-      <a href="https://orwell1984.sk/" target="_blank" rel="noopener noreferrer">sloboda tlače<span class="popis"> Orwell 1984, nový imerzívny projekt · orwell1984.sk</span></a>
-      <a href="https://www.brandslovensko30.sk/" target="_blank" rel="noopener noreferrer">značka Slovensko<span class="popis"> Brand Slovensko 30 · brandslovensko30.sk</span></a>
-      <a href="https://www.brandconsulting.sk/" target="_blank" rel="noopener noreferrer">Competitive Reality<span class="popis"> Brand Consulting s. r. o. · brandconsulting.sk</span></a>
+    <nav class="domeny" aria-label="Projekty">
+      <a href="https://www.fantomopery.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.fantomopery.sk</span><span class="tema">imerzívne divadlo</span></a>
+      <a href="https://hlasharfy.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.hlasharfy.sk</span><span class="tema">slovenská poézia</span></a>
+      <a href="https://leroux100.com/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.leroux100.com</span><span class="tema">Gaston Leroux</span></a>
+      <a href="https://orwell1984.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.orwell1984.sk</span><span class="tema">sloboda tlače</span></a>
+      <a href="https://www.brandslovensko30.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.brandslovensko30.sk</span><span class="tema">značka Slovensko</span></a>
+      <a href="https://www.brandconsulting.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.brandconsulting.sk</span><span class="tema">Competitive Reality</span></a>
     </nav>
 
   </div>
