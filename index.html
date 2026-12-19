@@ -81,6 +81,16 @@
     object-position: 50% 40%;   /* os hlavy je v JPG presne v strede šírky (orez 26. 11. 2026), tvár = stred okna = os ikon */
   }
 
+  /* veľmi široké okno (pomer strán od 2:1, napr. ultrawide alebo prehliadač s lištami): fotka sa orezáva zhora a zdola, hlava sa posunie nižšie pod meno a piliere */
+  @media (min-aspect-ratio: 2/1) { .foto img { object-position: 50% 22%; } }
+
+  /* Kredit fotografa: zvislo pri pravom okraji hore, mimo tváre a mimo adries (19. 12. 2026) */
+  .kredit {
+    position: fixed; top: max(30px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
+    writing-mode: vertical-rl; font: 300 9px/1 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em;
+    color: rgba(var(--svetlo), .38); pointer-events: none; user-select: none;
+  }
+
   /* Meno a jeden tichý riadok pilierov – hore nad hlavou, v štýle domén */
   .hlavicka {
     position: fixed; top: 0; left: 0; right: 0;
@@ -186,10 +196,12 @@
 <!-- 11. 12. 2026 (v3): meno a piliere, fotka, štyri ikony (Kto som, e-mail, LinkedIn, Zoom), šesť adries WWW s témou pod adresou. -->
 <body>
 
+<!-- 19. 12. 2026: nový portrét (Fotograf: František Gažík, séria 19. 12. 2026). Pôvodné súbory img/martin-2400.jpg a img/martin-mobil-1100.jpg ostávajú v repe (návrat = git revert). -->
 <picture class="foto">
-  <source media="(max-aspect-ratio: 4/5)" srcset="img/martin-mobil-1100.jpg?v=2">
-  <img src="img/martin-2400.jpg?v=2" width="2236" height="1347" alt="Martin Horváth, čiernobiely portrét" fetchpriority="high" decoding="async">
+  <source media="(max-aspect-ratio: 4/5)" srcset="img/martin-gazik-mobil-1100.jpg">
+  <img src="img/martin-gazik-2400.jpg" width="2400" height="1347" alt="Martin Horváth, čiernobiely portrét, fotograf František Gažík" fetchpriority="high" decoding="async">
 </picture>
+<p class="kredit">Fotograf: František Gažík</p>
 
 <header class="hlavicka">
   <h1>Martin Horváth</h1>
