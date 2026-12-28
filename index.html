@@ -191,9 +191,48 @@
   @media (max-width: 360px) {
     .piliere { letter-spacing: .1em; }
   }
+  /* 28. 12. 2026: firma samostatne na osi tváre, päť projektov pod ňou */
+  .adresy { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .domeny.firma { grid-template-columns: auto; padding-bottom: 0; }
+  .domeny.firma .adresa { font-size: 14px; letter-spacing: .22em; margin-right: -.22em; color: rgba(var(--svetlo), 1); }
+  .domeny.firma .tema { font-size: 11px; color: rgba(var(--svetlo), .66); }
+  @media (min-width: 1100px) { .domeny.projekty { grid-template-columns: repeat(5, auto); gap: 14px 3.2em; } }
+  @media (min-width: 641px) and (max-width: 1099px) {
+    .domeny.projekty { display: flex; flex-wrap: wrap; justify-content: center; max-width: 620px; }
+  }
+  @media (max-width: 640px) {
+    .adresy { gap: 15px; }
+    .domeny.firma .adresa { font-size: 13px; letter-spacing: .14em; margin-right: -.14em; }
+    .domeny.projekty a:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .adresy { align-items: flex-end; gap: 9px; }
+    .domeny.projekty { display: grid; grid-template-columns: auto; justify-content: end; gap: 6px; max-width: none; }
+    .domeny.projekty a:last-child { grid-column: auto; }
+    .domeny.firma .adresa { font-size: 12px; letter-spacing: .12em; margin-right: 0; }
+  }
+  @media (max-height: 380px) and (orientation: landscape) { .adresy { gap: 6px; } .domeny.projekty { gap: 4px; } }
+  /* činy pod firmou oveľa menšie a tichšie (28. 12. 2026) */
+  .adresy { gap: 26px; }
+  .domeny.projekty a { gap: 2px; }
+  .domeny.projekty .adresa { font-size: 8px; letter-spacing: .14em; margin-right: -.14em; color: rgba(var(--svetlo), .62); }
+  .domeny.projekty .tema { font-size: 8px; letter-spacing: .06em; color: rgba(var(--svetlo), .5); }
+  @media (min-width: 1100px) { .domeny.projekty { gap: 14px 30px; } }
+  @media (min-width: 641px) and (max-width: 1099px) { .domeny.projekty { gap: 12px 24px; } }
+  @media (max-width: 640px) {
+    .adresy { gap: 20px; }
+    .domeny.projekty { gap: 10px 26px; }
+    .domeny.projekty .adresa { letter-spacing: .1em; margin-right: -.1em; }
+  }
+  @media (max-height: 480px) and (orientation: landscape) {
+    .adresy { gap: 14px; }
+    .domeny.projekty { gap: 7px; }
+    .domeny.projekty .adresa { margin-right: 0; }
+  }
+  @media (max-height: 380px) and (orientation: landscape) { .adresy { gap: 10px; } .domeny.projekty { gap: 5px; } }
 </style>
 </head>
-<!-- 11. 12. 2026 (v3): meno a piliere, fotka, štyri ikony (Kto som, e-mail, LinkedIn, Zoom), šesť adries WWW s témou pod adresou. -->
+<!-- 11. 12. 2026 (v3): meno a piliere, fotka, štyri ikony (Kto som, e-mail, LinkedIn, Zoom), adresy WWW s témou pod adresou. 28. 12. 2026 (v5): firma v strede, päť projektov pod ňou. -->
 <body>
 
 <!-- 19. 12. 2026: nový portrét (Fotograf: František Gažík, séria 19. 12. 2026). Pôvodné súbory img/martin-2400.jpg a img/martin-mobil-1100.jpg ostávajú v repe (návrat = git revert). -->
@@ -230,14 +269,19 @@
       </a>
     </nav>
 
-    <nav class="domeny" aria-label="Projekty">
+    <!-- FIRMA: samostatne v strede, pod ňou jej projekty (28. 12. 2026) -->
+    <div class="adresy">
+    <nav class="domeny firma" aria-label="Firma">
+      <a href="https://www.brandconsulting.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.brandconsulting.sk</span><span class="tema">Competitive Reality</span></a>
+    </nav>
+    <nav class="domeny projekty" aria-label="Projekty">
       <a href="https://www.fantomopery.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.fantomopery.sk</span><span class="tema">imerzívne divadlo</span></a>
       <a href="https://hlasharfy.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.hlasharfy.sk</span><span class="tema">slovenská poézia</span></a>
       <a href="https://leroux100.com/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.leroux100.com</span><span class="tema">Gaston Leroux</span></a>
       <a href="https://orwell1984.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.orwell1984.sk</span><span class="tema">sloboda tlače</span></a>
       <a href="https://www.brandslovensko30.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.brandslovensko30.sk</span><span class="tema">značka Slovensko</span></a>
-      <a href="https://www.brandconsulting.sk/" target="_blank" rel="noopener noreferrer"><span class="adresa">www.brandconsulting.sk</span><span class="tema">Competitive Reality</span></a>
     </nav>
+    </div>
 
   </div>
 </main>
