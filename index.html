@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <title>Martin Horváth</title>
-<meta name="description" content="Martin Horváth – médiá, produkcia, consulting. Konateľ Brand Consulting s. r. o., hlas Fantóma opery na Zámku. Rezervujte si 30 minút cez Zoom.">
+<meta name="description" content="Martin Horváth – médiá, consulting, produkcia. Konateľ Brand Consulting s. r. o., hlas Fantóma opery na Zámku. Rezervujte si 30 minút cez Zoom.">
 <link rel="canonical" href="https://martinhorvath.sk/">
 
 <!-- Náhľad pri zdieľaní: portrét 1200 × 630 -->
@@ -15,14 +15,14 @@
 <meta property="og:site_name" content="Martin Horváth">
 <meta property="og:url" content="https://martinhorvath.sk/">
 <meta property="og:title" content="Martin Horváth">
-<meta property="og:description" content="Médiá · Produkcia · Consulting. Rezervovať termín · Book a call · 30 min.">
+<meta property="og:description" content="Médiá · Consulting · Produkcia. Rezervovať termín · Book a call · 30 min.">
 <meta property="og:image" content="https://martinhorvath.sk/img/og-martin-horvath-gazik-1200x630.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Martin Horváth, čiernobiely portrét">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Martin Horváth">
-<meta name="twitter:description" content="Médiá · Produkcia · Consulting">
+<meta name="twitter:description" content="Médiá · Consulting · Produkcia">
 <meta name="twitter:image" content="https://martinhorvath.sk/img/og-martin-horvath-gazik-1200x630.jpg?v=3">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -37,7 +37,7 @@
   "honorificPrefix": "Mgr.",
   "url": "https://martinhorvath.sk/",
   "image": "https://martinhorvath.sk/img/og-martin-horvath-gazik-1200x630.jpg?v=3",
-  "description": "Médiá · Produkcia · Consulting",
+  "description": "Médiá · Consulting · Produkcia",
   "jobTitle": "konateľ",
   "email": "mailto:martin@brandconsulting.sk",
   "worksFor": { "@type": "Organization", "name": "Brand Consulting s. r. o.", "url": "https://www.brandconsulting.sk/" },
@@ -62,8 +62,7 @@
     src: url("/fonts/archivo-latin.woff2") format("woff2");
     unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
-  /* Totálny minimalizmus (Martin 2. 12. 2026 21.01): fotka, rezervácia cez Zoom, tri ikony, domény.
-     4. 12. 2026: meno a piliere hore, dvojjazyčná rezervácia, šiesta doména hlasharfy.sk, popis domény len pri prejdení myšou alebo pri fokuse. */
+  /* Fotka, meno a piliere, štyri ikony, adresy projektov */
   :root { --svetlo: 236, 228, 212; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #000; }
@@ -88,7 +87,7 @@
   .kredit {
     position: fixed; top: max(30px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right));
     writing-mode: vertical-rl; font: 300 9px/1 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .16em;
-    color: rgba(var(--svetlo), .38); pointer-events: none; user-select: none;
+    color: rgba(var(--svetlo), .52); pointer-events: none; user-select: none;
   }
 
   /* Meno a jeden tichý riadok pilierov – hore nad hlavou, v štýle domén */
@@ -114,8 +113,7 @@
   }
   .spodok { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 22px; }
 
-  /* Štyri ikony rovnakej veľkosti a čiary: Kto som, e-mail, LinkedIn, Zoom (Martin 11. 12. 2026 21.35: „Zoom je ikona ako Linkedin? nech je tam pokojne“;
-     21.32: „Zoom nemoze byt v tom riadku s 30 mins“ → text „30 min“ zmizol, rezervácia 30 min je v title a aria-label) */
+  /* Štyri ikony rovnakej veľkosti a čiary: Kto som, e-mail, LinkedIn, Zoom */
   .ikony { display: flex; align-items: center; gap: 14px; }
   .ikony a {
     display: grid; place-items: center; width: 44px; height: 44px;
@@ -124,8 +122,7 @@
   .ikony a:hover, .ikony a:focus-visible { opacity: .85; outline: none; }
   .ikony svg { width: 20px; height: 20px; display: block; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* Adresa VERZÁLKAMI s www, pod ňou téma ako krátke vysvetlenie (Martin 11. 12. 2026 21.32: „vsetko verzalkami a jasne napisa www. a podto vyzsvetlenie“;
-     12.29: „Nie nazvy diel“, „Ale temy“). Celý blok je odkaz, viditeľný na počítači aj na telefóne, nič sa nevysúva pri myši. */
+  /* Adresa verzálkami, pod ňou téma. Celý blok je odkaz. */
   .domeny {
     display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 14px 3.4em;
     padding-bottom: 20px;
@@ -140,7 +137,7 @@
   }
   .domeny .tema {
     font: 300 10px/1.3 "Archivo", "Helvetica Neue", Arial, sans-serif; letter-spacing: .08em;
-    color: rgba(var(--svetlo), .5);
+    color: rgba(var(--svetlo), .52);
   }
   .domeny a:hover .adresa, .domeny a:focus-visible .adresa { color: rgba(var(--svetlo), 1); }
   .domeny a:focus-visible { outline: none; }
@@ -216,7 +213,7 @@
   .adresy { gap: 26px; }
   .domeny.projekty a { gap: 2px; }
   .domeny.projekty .adresa { font-size: 8px; letter-spacing: .14em; margin-right: -.14em; color: rgba(var(--svetlo), .62); }
-  .domeny.projekty .tema { font-size: 8px; letter-spacing: .06em; color: rgba(var(--svetlo), .5); }
+  .domeny.projekty .tema { font-size: 8px; letter-spacing: .06em; color: rgba(var(--svetlo), .52); }
   @media (min-width: 1100px) { .domeny.projekty { gap: 14px 30px; } }
   @media (min-width: 641px) and (max-width: 1099px) { .domeny.projekty { gap: 12px 24px; } }
   @media (max-width: 640px) {
@@ -235,7 +232,7 @@
 <!-- 11. 12. 2026 (v3): meno a piliere, fotka, štyri ikony (Kto som, e-mail, LinkedIn, Zoom), adresy WWW s témou pod adresou. 28. 12. 2026 (v5): firma v strede, päť projektov pod ňou. -->
 <body>
 
-<!-- 19. 12. 2026: nový portrét (Fotograf: František Gažík, séria 19. 12. 2026). Pôvodné súbory img/martin-2400.jpg a img/martin-mobil-1100.jpg ostávajú v repe (návrat = git revert). -->
+<!-- Portrét: František Gažík -->
 <picture class="foto">
   <source media="(max-aspect-ratio: 4/5)" srcset="img/martin-gazik-mobil-1100.jpg">
   <img src="img/martin-gazik-os-2330.jpg" width="2330" height="1347" alt="Martin Horváth, čiernobiely portrét, fotograf František Gažík" fetchpriority="high" decoding="async">
@@ -244,15 +241,15 @@
 
 <header class="hlavicka">
   <h1>Martin Horváth</h1>
-  <p class="piliere">Médiá · Produkcia · Consulting</p>
+  <p class="piliere">Médiá · Consulting · Produkcia</p>
 </header>
 
 <main class="vrstva">
   <div class="spodok">
 
     <nav class="ikony" aria-label="Odkazy">
-      <!-- KTO SOM: sekcia O mne na brandconsulting.sk -->
-      <a href="https://www.brandconsulting.sk/#about" target="_blank" rel="noopener noreferrer" aria-label="Kto som">
+      <!-- KTO SOM: časť O mne na stránke Kto sme -->
+      <a href="https://www.brandconsulting.sk/kto-sme/#about" target="_blank" rel="noopener noreferrer" aria-label="Kto som">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
       </a>
       <!-- EMAIL: adresa z podpisu e-mailov -->
